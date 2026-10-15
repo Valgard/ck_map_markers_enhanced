@@ -200,8 +200,10 @@ Load the copy with the mod enabled.
 - Marker counts by byte-pattern scan, player markers at `Amount` 1 / legacy:
   original world 9 / 62, copy before 9 / 62, after the restoring launch 72 / 0,
   after the next launch **71 / 0** = 9 + 62. The extra record in the first save
-  was transient — a stale entity-pool record the next save dropped — so compare
-  two consecutive saves before trusting such a count.
+  was transient — the next save dropped it — so compare two consecutive saves
+  before trusting such a count. What it was is not established: it was not a
+  marker parked in the unloaded-segment pool, since markers carry `DontUnloadCD`
+  and never go there.
 
 ## Legacy restoration on a dedicated server
 
